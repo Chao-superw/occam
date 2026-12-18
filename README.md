@@ -16,6 +16,10 @@ Strip LLM-generated defensive bloat, dead wrappers, copy-pasted blocks, and swal
 
 [The Problem](#the-problem) · [How It Works](#how-it-works) · [Quick Start](#quick-start) · [Benchmarks](#benchmarks) · [CLI Reference](#cli-reference)
 
+<br>
+
+<img src="./assets/before-after.svg" alt="Occam AST Surgery: Before vs After" width="100%">
+
 </div>
 
 ---
