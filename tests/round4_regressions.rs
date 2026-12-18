@@ -6,7 +6,7 @@ use occam::ir::{FindingKind, SurgeryTier};
 use occam::scanner::{run_scan, ScanOptions};
 use occam::verify::{detect_checks, run_verify_with_timeout};
 use std::fs;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 #[test]
 fn r4_1_single_use_wrapper_blocks_top_level_jsx_dispatch_shorthand_and_member_cb() {
@@ -334,6 +334,7 @@ export function main() { return checkStr("ok"); }
 #[cfg(unix)]
 #[test]
 fn r4_4_verify_timeout_kills_entire_process_group_without_leaking_grandchildren() {
+    use std::time::Instant;
     let tmp = tempfile::tempdir().unwrap();
     let pid_file = tmp.path().join("grandchild.pid");
     let cmd = format!(

@@ -605,9 +605,14 @@ fn n8_and_n9_content_hash_tamper_protection_verify_timeout_and_mcp_cmd_block() {
     assert!(empty_rep.no_checks_detected);
 
     // 5. `occam verify` kills hung process on timeout
+    let sleep_cmd = if cfg!(windows) {
+        "ping -n 6 127.0.0.1 >NUL"
+    } else {
+        "sleep 5"
+    };
     let timeout_rep = run_verify_with_timeout(
         empty_proj.path(),
-        Some("sleep 5"),
+        Some(sleep_cmd),
         Duration::from_millis(120),
     )
     .unwrap();
@@ -615,10 +620,18 @@ fn n8_and_n9_content_hash_tamper_protection_verify_timeout_and_mcp_cmd_block() {
     assert!(timeout_rep.checks[0].timed_out);
 
     // 6. MCP `occam_verify` rejects arbitrary `cmd` parameter with `-32602`
-    let mcp_cmd_attempt = handle_mcp_line(&format!(
-        r#"{{"jsonrpc":"2.0","id":99,"method":"tools/call","params":{{"name":"occam_verify","arguments":{{"root":"{}","cmd":"echo pwn"}}}}}}"#,
-        empty_proj.path().display()
-    ))
-    .unwrap();
+    let mcp_req = serde_json::json!({
+        "jsonrpc": "2.0",
+        "id": 99,
+        "method": "tools/call",
+        "params": {
+            "name": "occam_verify",
+            "arguments": {
+                "root": empty_proj.path(),
+                "cmd": "echo pwn"
+            }
+        }
+    });
+    let mcp_cmd_attempt = handle_mcp_line(&mcp_req.to_string()).unwrap();
     assert_eq!(mcp_cmd_attempt["error"]["code"], -32602);
 }

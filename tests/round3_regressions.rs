@@ -13,10 +13,15 @@ use std::time::Duration;
 fn p0_1_and_p1_3_verify_200kb_stdout_never_deadlocks_and_lockfile_pytest_checks_work() {
     let tmp = tempfile::tempdir().unwrap();
 
-    // 1. P0-1: Child command emitting 250KB of stdout (>64KB OS pipe buffer) must drain concurrently without deadlocking!
+    // 1. P0-1: Child command emitting ~250KB of stdout (>64KB OS pipe buffer) must drain concurrently without deadlocking!
+    let big_out_cmd = if cfg!(windows) {
+        "for /L %i in (1,1,4000) do @echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    } else {
+        "dd if=/dev/zero bs=1024 count=250 2>/dev/null | tr '\\0' 'x'"
+    };
     let big_out = run_verify_with_timeout(
         tmp.path(),
-        Some("dd if=/dev/zero bs=1024 count=250 2>/dev/null | tr '\\0' 'x'"),
+        Some(big_out_cmd),
         Duration::from_secs(4),
     )
     .unwrap();
