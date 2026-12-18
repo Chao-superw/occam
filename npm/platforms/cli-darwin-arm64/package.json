@@ -1,0 +1,19 @@
+{
+  "name": "@occam-code/cli-darwin-arm64",
+  "version": "0.1.0",
+  "description": "macOS ARM64 native binary for occam-code",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chao-superw/occam.git"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "files": [
+    "occam"
+  ]
+}

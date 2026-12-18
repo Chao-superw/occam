@@ -1,0 +1,19 @@
+{
+  "name": "@occam-code/cli-win32-x64",
+  "version": "0.1.0",
+  "description": "Windows x64 native binary for occam-code",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chao-superw/occam.git"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "occam.exe"
+  ]
+}

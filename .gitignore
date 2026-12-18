@@ -1,0 +1,6 @@
+/target
+/dist-release
+node_modules/
+npm/platforms/*/occam
+npm/platforms/*/occam.exe
+.DS_Store

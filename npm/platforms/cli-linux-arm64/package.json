@@ -1,0 +1,19 @@
+{
+  "name": "@occam-code/cli-linux-arm64",
+  "version": "0.1.0",
+  "description": "Linux ARM64 native binary for occam-code",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chao-superw/occam.git"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "files": [
+    "occam"
+  ]
+}

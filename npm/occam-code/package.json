@@ -1,0 +1,40 @@
+{
+  "name": "occam-code",
+  "version": "0.1.0",
+  "description": "Parse at the boundary. Trust the core. Cut everything else. 5-language AST evidence engine & agent skill against AI code bloat.",
+  "license": "MIT",
+  "homepage": "https://github.com/Chao-superw/occam#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chao-superw/occam.git"
+  },
+  "keywords": [
+    "ai-agent",
+    "claude-code",
+    "codex",
+    "cursor",
+    "pi",
+    "refactoring",
+    "tree-sitter",
+    "static-analysis"
+  ],
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "occam": "bin/occam.js",
+    "occam-code": "bin/occam.js"
+  },
+  "optionalDependencies": {
+    "@occam-code/cli-darwin-arm64": "0.1.0",
+    "@occam-code/cli-darwin-x64": "0.1.0",
+    "@occam-code/cli-linux-x64": "0.1.0",
+    "@occam-code/cli-linux-arm64": "0.1.0",
+    "@occam-code/cli-win32-x64": "0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

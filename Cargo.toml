@@ -1,0 +1,27 @@
+[package]
+name = "occam"
+version = "0.1.0"
+edition = "2024"
+description = "Parse at the boundary. Trust the core. Cut everything else. AST evidence engine & agent skill against AI over-defensive code bloat."
+license = "MIT"
+repository = "https://github.com/Chao-superw/occam"
+keywords = ["ast", "tree-sitter", "refactoring", "ai-agent", "static-analysis"]
+categories = ["development-tools", "command-line-utilities"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ignore = "0.4"
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tree-sitter = "0.25"
+tree-sitter-typescript = "0.23"
+tree-sitter-javascript = "0.23"
+tree-sitter-python = "0.23"
+tree-sitter-go = "0.23"
+tree-sitter-rust = "0.23"
+tree-sitter-java = "0.23"
+
+[dev-dependencies]
+tempfile = "3"
